@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from flask import Flask, jsonify, request
 from google import genai
-from google.genai import types
+from google.genai import errors, types
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = {"bazi": ("bazi", "bazi_cli"), "ziwei": ("ziwei-doushu", "ziwei_cli"),
@@ -51,9 +51,17 @@ def chat():
         history = [types.Content(role=h["role"], parts=[types.Part(text=h["text"])])
                    for h in data.get("history", [])]
         client = genai.Client()
-        session = client.chats.create(
-            model=os.getenv("GEMINI_MODEL", "gemini-3.8-flash"), history=history,
-            config=types.GenerateContentConfig(system_instruction=load_prompt(system), tools=[run_chart]))
-        return jsonify(reply=session.send_message(message).text or "Hãy gõ: tiếp tục")
+        prompt = load_prompt(system)
+        models = [os.getenv("GEMINI_MODEL", "gemini-3.8-flash"), "gemini-3.6-flash", "gemini-3.5-flash-lite"]
+        for i, model in enumerate(models):
+            try:
+                session = client.chats.create(
+                    model=model, history=history,
+                    config=types.GenerateContentConfig(system_instruction=prompt, tools=[run_chart]))
+                return jsonify(reply=session.send_message(message).text or "Hãy gõ: tiếp tục")
+            except errors.APIError as e:
+                # quá tải hoặc hết hạn mức: thử model tiếp theo
+                if e.code not in (429, 500, 503) or i == len(models) - 1:
+                    raise
     except Exception as e:
         return jsonify(error=str(e)[:500]), 502
