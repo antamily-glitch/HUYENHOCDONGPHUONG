@@ -1,7 +1,7 @@
 import hmac, importlib, json, os, sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from flask import Flask, jsonify, request
+from flask import Flask, Response, jsonify, request
 from google import genai
 from google.genai import errors, types
 
@@ -44,24 +44,42 @@ def chat():
     password = os.getenv("APP_PASSWORD", "")
     if not password or not hmac.compare_digest(str(data.get("password", "")).encode(), password.encode()):
         return jsonify(error="Sai mật khẩu (hoặc chưa đặt APP_PASSWORD)."), 401
-    system, message = data.get("system"), str(data.get("message", "")).strip()
-    if system not in SKILLS or not message:
-        return jsonify(error="Thiếu hệ hoặc nội dung."), 400
-    try:
-        history = [types.Content(role=h["role"], parts=[types.Part(text=h["text"])])
-                   for h in data.get("history", [])]
-        client = genai.Client()
-        prompt = load_prompt(system)
-        models = [os.getenv("GEMINI_MODEL", "gemini-3.8-flash"), "gemini-3.6-flash", "gemini-3.5-flash-lite"]
-        for i, model in enumerate(models):
-            try:
-                session = client.chats.create(
-                    model=model, history=history,
-                    config=types.GenerateContentConfig(system_instruction=prompt, tools=[run_chart]))
-                return jsonify(reply=session.send_message(message).text or "Hãy gõ: tiếp tục")
-            except errors.APIError as e:
-                # quá tải hoặc hết hạn mức: thử model tiếp theo
-                if e.code not in (429, 500, 503) or i == len(models) - 1:
-                    raise
-    except Exception as e:
-        return jsonify(error=str(e)[:500]), 502
+    system = data.get("system")
+    if system not in SKILLS:
+        return jsonify(error="Thiếu hệ."), 400
+    if data.get("chart"):  # lập lá số ngay, không cần AI
+        result = run_chart(system, json.dumps(data["chart"], ensure_ascii=False))
+        return jsonify(result), 400 if "error" in result else 200
+    message = str(data.get("message", "")).strip()
+    if not message:
+        return jsonify(error="Thiếu nội dung."), 400
+
+    def line(kind, value):
+        return json.dumps({"type": kind, "value": value}, ensure_ascii=False) + "\n"
+
+    def stream():
+        try:
+            history = [types.Content(role=h["role"], parts=[types.Part(text=h["text"])])
+                       for h in data.get("history", [])]
+            client = genai.Client()
+            prompt = load_prompt(system)
+            models = [os.getenv("GEMINI_MODEL", "gemini-3.8-flash"), "gemini-3.6-flash", "gemini-3.5-flash-lite"]
+            for i, model in enumerate(models):
+                sent = False
+                try:
+                    session = client.chats.create(
+                        model=model, history=history,
+                        config=types.GenerateContentConfig(system_instruction=prompt, tools=[run_chart]))
+                    yield line("status", f"{model} đang đọc lá số...")
+                    for part in session.send_message_stream(message):
+                        if part.text:
+                            sent = True
+                            yield line("text", part.text)
+                    return
+                except errors.APIError as e:
+                    if sent or e.code not in (429, 500, 503) or i == len(models) - 1:
+                        raise
+        except Exception as e:
+            yield line("error", str(e)[:300])
+
+    return Response(stream(), mimetype="application/x-ndjson", headers={"X-Accel-Buffering": "no"})
