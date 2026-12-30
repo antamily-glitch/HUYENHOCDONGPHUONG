@@ -1,31 +1,107 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thuật số AI</title>
-<style>:root{color-scheme:light dark}body{font-family:system-ui,sans-serif;max-width:760px;margin:auto;padding:16px}
-input,select,textarea,button{font:inherit;padding:8px;margin:4px 0;box-sizing:border-box}textarea{width:100%}
-.m{border:1px solid #8886;border-radius:8px;padding:0 12px;margin:10px 0;overflow-x:auto}td,th{border:1px solid #8886;padding:4px}table{border-collapse:collapse}</style>
-<h2>Thuật số AI</h2>
+<title>Huyền học Đông Phương</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f2e8;--card:#fffdf8;--ink:#2b2118;--line:#c9a86a;--red:#a8321f}
+@media(prefers-color-scheme:dark){:root{--bg:#15110d;--card:#211b14;--ink:#eee4d2;--line:#6e5a34;--red:#f08a70}}
+*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:16px;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1{text-align:center;color:var(--red)}input,select,textarea,button{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+button{cursor:pointer}.main{background:var(--red);color:var(--bg);font-weight:600}.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.grid{display:grid;gap:4px}.cell{border:1px solid var(--line);border-radius:6px;padding:6px;font-size:13px;min-height:96px;overflow-wrap:anywhere}
+.big{font-size:24px;font-weight:700}.red{color:var(--red);font-weight:600}.me{margin-left:15%}textarea{flex:1;min-width:220px}
+table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:4px}
+@media(max-width:600px){.cell{font-size:10px;padding:2px}.big{font-size:18px}}
+</style>
+<h1>☯ Huyền học Đông Phương</h1>
+<div class="box row">
 <input id="pw" type="password" placeholder="Mật khẩu">
 <select id="sys"><option value="bazi">Bát tự</option><option value="ziwei">Tử vi</option><option value="qimen">Kỳ môn</option></select>
-<fieldset><legend>Thông tin (điền rồi bấm Gửi)</legend>
-<label>Ngày giờ dương lịch <input id="dt" type="datetime-local"></label>
-<select id="sex"><option value="">Giới tính</option><option>Nam</option><option>Nữ</option></select>
-<input id="place" placeholder="Nơi sinh / nơi hỏi"></fieldset>
-<div id="log"></div>
-<textarea id="q" rows="3" placeholder="Câu hỏi của bạn"></textarea><button id="send">Gửi</button> <button id="new">Cuộc mới</button>
+<input id="date" placeholder="Ngày dương: ngày/tháng/năm"><input id="time" type="time" title="Giờ">
+<select id="sex"><option value="男">Nam</option><option value="女">Nữ</option></select>
+<input id="place" placeholder="Nơi sinh / nơi hỏi">
+<input id="year" type="number" value="2027" title="Năm cần xem" style="width:90px">
+<button id="make" class="main">Lập lá số</button>
+</div>
+<details class="box"><summary>Tùy chọn nâng cao & hợp lá số</summary><div class="row">
+<select id="cal"><option value="solar">Dương lịch</option><option value="lunar">Âm lịch (Trung Quốc)</option></select>
+<label><input type="checkbox" id="leap"> Tháng nhuận</label>
+<label><input type="checkbox" id="tst"> Giờ mặt trời thực</label><input id="lon" type="number" step="0.01" value="106.7" title="Kinh độ" style="width:100px">
+<select id="zi"><option value="">Giờ Tý: mặc định của hệ</option><option value="next_day">23:00 đổi ngày</option><option value="same_day">Dạ Tý (không đổi ngày)</option></select>
+<select id="lm"><option value="split_15">Tử vi nhuận: chia ngày 15</option><option value="current">Tính tháng này</option><option value="next">Tính tháng sau</option></select>
+<select id="qt"><option value="general">Kỳ môn: tổng quan</option><option value="career">Công việc</option><option value="wealth">Tài lộc</option><option value="relationship">Tình cảm</option><option value="health">Sức khỏe</option><option value="travel">Đi xa</option><option value="timing">Chọn giờ</option><option value="direction">Phương hướng</option></select>
+</div><p><label><input type="checkbox" id="two"> Hợp lá số với người thứ hai</label></p><div class="row">
+<input id="date2" placeholder="Người 2: ngày/tháng/năm"><input id="time2" type="time"><select id="sex2"><option value="女">Nữ</option><option value="男">Nam</option></select></div></details>
+<small>Kỳ môn: nhập ngày giờ muốn hỏi (không phải ngày sinh).</small>
+<div id="chart"></div><div id="log"></div>
+<div id="quick" class="row"></div>
+<div class="box row"><textarea id="q" rows="2" placeholder="Hỏi về lá số..."></textarea><button id="send" class="main">Hỏi AI</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
 <script>
-const $=id=>document.getElementById(id);let history_=[];
-function add(who,text){const d=document.createElement('div');d.className='m';d.innerHTML='<p><b>'+who+'</b></p>'+DOMPurify.sanitize(marked.parse(text));$('log').append(d)}
-function reset(){history_=[];$('log').innerHTML=''}
-$('new').onclick=reset;$('sys').onchange=reset;
-$('send').onclick=async()=>{
- let msg=$('q').value.trim();
- if(!history_.length){const info=[$('dt').value&&'Ngày giờ (dương lịch): '+$('dt').value.replace('T',' '),$('sex').value&&'Giới tính: '+$('sex').value,$('place').value&&'Nơi: '+$('place').value].filter(Boolean);msg=[...info,msg].join('\n')}
- if(!msg)return;$('send').disabled=true;$('send').textContent='Đang luận...';
- try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('pw').value,system:$('sys').value,message:msg,history:history_})});
-  const j=await r.json();if(!r.ok)throw Error(j.error);
-  add('Bạn',msg);add('Gemini',j.reply);history_.push({role:'user',text:msg},{role:'model',text:j.reply});$('q').value=''}
- catch(e){alert('Lỗi: '+e.message)}
- $('send').disabled=false;$('send').textContent='Gửi'};
+const $=i=>document.getElementById(i);let hist=[],info='',busy=false;
+const pairs='甲Giáp 乙Ất 丙Bính 丁Đinh 戊Mậu 己Kỷ 庚Canh 辛Tân 壬Nhâm 癸Quý 子Tý 丑Sửu 寅Dần 卯Mão 辰Thìn 巳Tỵ 午Ngọ 未Mùi 申Thân 酉Dậu 戌Tuất 亥Hợi 金Kim 木Mộc 水Thủy 火Hỏa 土Thổ 正印Chính_Ấn 偏印Thiên_Ấn 正官Chính_Quan 七杀Thất_Sát 正财Chính_Tài 偏财Thiên_Tài 食神Thực_Thần 伤官Thương_Quan 比肩Tỷ_Kiên 劫财Kiếp_Tài 日主Nhật_Chủ 命宫Mệnh 兄弟Huynh_Đệ 夫妻Phu_Thê 子女Tử_Tức 财帛Tài_Bạch 疾厄Tật_Ách 迁移Thiên_Di 交友Nô_Bộc 仆役Nô_Bộc 官禄Quan_Lộc 田宅Điền_Trạch 福德Phúc_Đức 父母Phụ_Mẫu 紫微Tử_Vi 天机Thiên_Cơ 太阳Thái_Dương 武曲Vũ_Khúc 天同Thiên_Đồng 廉贞Liêm_Trinh 天府Thiên_Phủ 太阴Thái_Âm 贪狼Tham_Lang 巨门Cự_Môn 天相Thiên_Tướng 天梁Thiên_Lương 破军Phá_Quân 文昌Văn_Xương 文曲Văn_Khúc 左辅Tả_Phù 右弼Hữu_Bật 天魁Thiên_Khôi 天钺Thiên_Việt 禄存Lộc_Tồn 擎羊Kình_Dương 陀罗Đà_La 火星Hỏa_Tinh 铃星Linh_Tinh 地空Địa_Không 地劫Địa_Kiếp 天马Thiên_Mã 化禄Hóa_Lộc 化权Hóa_Quyền 化科Hóa_Khoa 化忌Hóa_Kỵ 休门Hưu_Môn 生门Sinh_Môn 伤门Thương_Môn 杜门Đỗ_Môn 景门Cảnh_Môn 死门Tử_Môn 惊门Kinh_Môn 开门Khai_Môn 天蓬Thiên_Bồng 天芮Thiên_Nhuế 天冲Thiên_Xung 天辅Thiên_Phụ 天禽Thiên_Cầm 天心Thiên_Tâm 天柱Thiên_Trụ 天任Thiên_Nhậm 天英Thiên_Anh 值符Trực_Phù 螣蛇Đằng_Xà 腾蛇Đằng_Xà 六合Lục_Hợp 白虎Bạch_Hổ 玄武Huyền_Vũ 九地Cửu_Địa 九天Cửu_Thiên 坎宫Khảm 坤宫Khôn 震宫Chấn 巽宫Tốn 中宫Trung 乾宫Càn 兑宫Đoài 艮宫Cấn 离宫Ly'.split(' ');
+const D={};pairs.forEach(x=>{const m=x.match(/^([\u3400-\u9fff]+)(.*)$/);D[m[1]]=m[2].replace(/_/g,' ')});
+const vi=s=>s==null?'':D[s]||[...String(s)].map(c=>D[c]||c).join(' ');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const v=s=>esc(vi(s));
+function draw(sys,r){
+ let h='';
+ if(sys=='bazi'){
+  const P=[['year','Năm'],['month','Tháng'],['day','Ngày'],['time','Giờ']];
+  h='<div class="grid" style="grid-template-columns:repeat(4,1fr)">'+P.map(([k,n])=>{const p=r.pillars[k];return `<div class="cell" style="text-align:center"><b>${n}</b><br><small>${v(p.shishen_gan)}</small><div class="big red">${v(p.gan)}</div><div class="big">${v(p.zhi)}</div>${esc(p.ganzhi)}<br>Tàng: ${p.hide_gan.map(x=>v(x.gan)+' ('+v(x.shishen)+')').join('<br>')}</div>`}).join('')+'</div>';
+  h+='<p><b>Đại vận</b></p><div class="row">'+r.dayun.periods.map(d=>`<div class="cell">${d.start_year}–${d.end_year}<div class="red">${v(d.ganzhi)}</div>${d.start_age}–${d.end_age} tuổi</div>`).join('')+'</div>';
+ }else if(sys=='ziwei'){
+  const pos={'巳':[1,1],'午':[1,2],'未':[1,3],'申':[1,4],'酉':[2,4],'戌':[3,4],'亥':[4,4],'子':[4,3],'丑':[4,2],'寅':[4,1],'卯':[3,1],'辰':[2,1]};
+  const star=s=>v(s.name)+(s.sihua?' <b class="red">'+v(s.sihua.replace(/^化?/,'化'))+'</b>':'');
+  h='<div class="grid" style="grid-template-columns:repeat(4,1fr)">'+r.chart.palaces.map(p=>`<div class="cell" style="grid-area:${pos[p.branch].join('/')}"><b>${v(p.name)}</b>${p.is_shen_gong?' (Thân)':''}<br><small>${v(p.stem)} ${v(p.branch)} · ${p.decadal.start_age}–${p.decadal.end_age}</small><div class="red">${p.major_stars.map(star).join('<br>')}</div>${p.minor_stars.map(star).join(', ')}</div>`).join('')+`<div class="cell" style="grid-area:2/2/4/4;text-align:center"><div class="big">Tử Vi</div>${esc(info)}<br>${esc(r.calendar.lunar_text)}</div></div>`;
+ 
+  const rows=[...r.chart.palaces].sort((a,b)=>a.decadal.start_age-b.decadal.start_age);
+  h+='<p><b>Đại hạn</b></p><div class="row">'+rows.map(p=>`<div class="cell">${p.decadal.start_age}–${p.decadal.end_age} tuổi<br><span class="red">${v(p.name)}</span><br>${v(p.stem)} ${v(p.branch)}</div>`).join('')+'</div>';
+  const y=r.horoscope;if(y)h+=`<p><b>Lưu niên ${y.query_lunar_year}</b>: ${v(y.yearly.ganzhi)}, ${y.nominal_age} tuổi, mệnh lưu niên tại cung ${v(y.yearly.ming_on_natal_palace)}<br>${y.yearly.sihua.map(x=>v(x.type)+' '+v(x.star)+(x.palace?' ('+v(x.palace)+')':'')).join(' · ')}</p>`;
+ }else{
+  const c=r.chart,by=Object.fromEntries(c.palaces.map(p=>[p.palace,p]));
+  h=`<p>${c.dun_type=='阳遁'?'Dương':'Âm'} độn, cục ${c.ju_number}</p><div class="grid" style="grid-template-columns:repeat(3,1fr)">`+c.grid_order.map(n=>{const p=by[n];return `<div class="cell"><b>${v(p.name)} ${n}</b><br>${v(p.god)}<br>${v(p.star)}<br><span class="red">${v(p.door)}</span><br>Thiên: ${v(p.sky_stem)} · Địa: ${v(p.earth_stem)}</div>`}).join('')+'</div>';
+ }
+ return '<div class="box">'+h+'</div>';
+}
+const Q=['Hợp hai lá số: phân tích tương tác','Đối chiếu lá số tôi dán trong ô hỏi','Chọn giờ tốt','Chọn phương hướng tốt','Dạy tôi Kỳ môn từ cơ bản','Giải thích thuật ngữ trong lá số','Tổng quan tính cách và vận mệnh','Sự nghiệp và tài lộc','Tình duyên, hôn nhân','Sức khỏe cần lưu ý','Luận giải năm cần xem, theo từng giai đoạn'];
+Q.forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>ask($('q').value?t+': '+$('q').value:t);$('quick').append(b)});
+function payload(n=''){
+ const m=$('date'+n).value.trim().match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
+ if(!m||!$('time'+n).value)throw Error('Nhập ngày dạng ngày/tháng/năm (ví dụ 03/02/1988) và chọn đủ giờ.');
+ const sys=$('sys').value,when=`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')} ${$('time'+n).value}`;
+ const p={calendar_type:$('cal').value,is_leap_month:$('leap').checked,true_solar_time:$('tst').checked,location:{timezone:'Asia/Ho_Chi_Minh',city:$('place').value,country:'Vietnam',longitude:+$('lon').value}};
+ if($('zi').value)p.late_zi_rule=$('zi').value;
+ if(sys=='qimen')return {...p,time_input:when,question_type:$('qt').value,question_goal:$('q').value||'xem tổng quan'};
+ if(sys=='ziwei')p.leap_month_rule=$('lm').value;
+ return {...p,birth_time:when,gender:$('sex'+n).value,query_year:+$('year').value};
+}
+const post=b=>fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('pw').value,system:$('sys').value,...b})});
+let chart=null;
+async function make(){
+ const list=[payload()];if($('two').checked)list.push(payload('2'));
+ const got=[];
+ for(const p of list){const r=await post({chart:p}),j=await r.json();if(!r.ok)throw Error(j.error);got.push(j)}
+ chart=list.length>1?list:list[0];hist=[];$('log').innerHTML='';
+ info=list.map((p,i)=>(list.length>1?'Người '+(i+1)+': ':'')+(p.birth_time||p.time_input)+(p.gender?' '+vi(p.gender=='男'?'Nam':'Nữ'):'')).join(' | ');
+ $('chart').innerHTML=got.map((j,i)=>(got.length>1?'<h3>Người '+(i+1)+'</h3>':'')+draw($('sys').value,j)).join('');
+}
+$('make').onclick=()=>make().catch(e=>alert(e.message));
+['sys','date','time','sex','place','year','cal','leap','tst','lon','zi','lm','qt','two','date2','time2','sex2'].forEach(i=>$(i).onchange=()=>{chart=null;hist=[];$('chart').innerHTML=$('log').innerHTML=''});
+function bubble(cls,text){const d=document.createElement('div');d.className='box '+cls;d.textContent=text;$('log').append(d);return d}
+async function ask(text){
+ if(busy||!text.trim())return;busy=true;let out;
+ try{
+  if(!chart&&$('date').value)await make();
+  bubble('me',text);out=bubble('','Đang kết nối AI...');
+  const msg=hist.length||!chart?text:`Thông tin: ${info}. Năm cần xem: ${$('year').value}. Dữ liệu đầu vào: ${JSON.stringify(chart)}. Lá số đã hiển thị cho người dùng, hãy chạy run_chart với dữ liệu này rồi trả lời: ${text}`;
+  const r=await post({message:msg,history:hist});if(!r.ok)throw Error((await r.json()).error);
+  const rd=r.body.getReader(),dec=new TextDecoder();let buf='',full='',err='';
+  for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});const ls=buf.split('\n');buf=ls.pop();
+   for(const l of ls){const j=JSON.parse(l);if(j.type=='text'){full+=j.value;out.innerHTML=DOMPurify.sanitize(marked.parse(full))}else if(j.type=='status'&&!full)out.textContent=j.value;else if(j.type=='error')err=j.value}}
+  if(err||!full)throw Error(err||'AI không trả lời, hãy thử lại.');
+  hist.push({role:'user',text:msg},{role:'model',text:full});$('q').value='';
+ }catch(e){out?out.append(' ⚠ '+e.message):alert(e.message)}
+ busy=false;
+}
+$('send').onclick=()=>ask($('q').value);
 </script></html>
