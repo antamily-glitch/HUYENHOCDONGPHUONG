@@ -1,0 +1,31 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thuật số AI</title>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,sans-serif;max-width:760px;margin:auto;padding:16px}
+input,select,textarea,button{font:inherit;padding:8px;margin:4px 0;box-sizing:border-box}textarea{width:100%}
+.m{border:1px solid #8886;border-radius:8px;padding:0 12px;margin:10px 0;overflow-x:auto}td,th{border:1px solid #8886;padding:4px}table{border-collapse:collapse}</style>
+<h2>Thuật số AI</h2>
+<input id="pw" type="password" placeholder="Mật khẩu">
+<select id="sys"><option value="bazi">Bát tự</option><option value="ziwei">Tử vi</option><option value="qimen">Kỳ môn</option></select>
+<fieldset><legend>Thông tin (điền rồi bấm Gửi)</legend>
+<label>Ngày giờ dương lịch <input id="dt" type="datetime-local"></label>
+<select id="sex"><option value="">Giới tính</option><option>Nam</option><option>Nữ</option></select>
+<input id="place" placeholder="Nơi sinh / nơi hỏi"></fieldset>
+<div id="log"></div>
+<textarea id="q" rows="3" placeholder="Câu hỏi của bạn"></textarea><button id="send">Gửi</button> <button id="new">Cuộc mới</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);let history_=[];
+function add(who,text){const d=document.createElement('div');d.className='m';d.innerHTML='<p><b>'+who+'</b></p>'+DOMPurify.sanitize(marked.parse(text));$('log').append(d)}
+function reset(){history_=[];$('log').innerHTML=''}
+$('new').onclick=reset;$('sys').onchange=reset;
+$('send').onclick=async()=>{
+ let msg=$('q').value.trim();
+ if(!history_.length){const info=[$('dt').value&&'Ngày giờ (dương lịch): '+$('dt').value.replace('T',' '),$('sex').value&&'Giới tính: '+$('sex').value,$('place').value&&'Nơi: '+$('place').value].filter(Boolean);msg=[...info,msg].join('\n')}
+ if(!msg)return;$('send').disabled=true;$('send').textContent='Đang luận...';
+ try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('pw').value,system:$('sys').value,message:msg,history:history_})});
+  const j=await r.json();if(!r.ok)throw Error(j.error);
+  add('Bạn',msg);add('Gemini',j.reply);history_.push({role:'user',text:msg},{role:'model',text:j.reply});$('q').value=''}
+ catch(e){alert('Lỗi: '+e.message)}
+ $('send').disabled=false;$('send').textContent='Gửi'};
+</script></html>

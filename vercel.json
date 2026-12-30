@@ -1,8 +1,5 @@
 {
-  "rewrites": [
-    {
-      "source": "/",
-      "destination": "/20260325-AI术数工程化-可视化.html"
-    }
-  ]
+  "framework": null,
+  "functions": {"api/index.py": {"maxDuration": 300, "includeFiles": "{bazi,ziwei-doushu,qimen-dunjia}/**"}},
+  "rewrites": [{"source": "/api/chat", "destination": "/api/index"}]
 }
