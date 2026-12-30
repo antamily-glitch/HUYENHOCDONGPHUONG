@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI术数工程化 · 可视化</title>
+    <title>AI Thuật số (术数) Công trình hóa · Trực quan hóa</title>
 
     <!-- Fontshare & Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,600;1,400;1,600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
@@ -470,9 +470,9 @@
     <section class="slide">
         <div class="slide-content center-container">
             <div class="container center-container">
-                <p class="page-title reveal">传统术数与 AI 架构解构</p>
-                <h1 class="reveal">两套玄学系统，同一工程视角</h1>
-                <p class="page-sub reveal">奇门遁甲 × 紫微斗数 · 从结构化访谈到能力边界的防御性设计</p>
+                <p class="page-title reveal">Giải cấu trúc Thuật số (术数) truyền thống và Kiến trúc AI</p>
+                <h1 class="reveal">Hai hệ thống huyền học, cùng một góc nhìn kỹ thuật</h1>
+                <p class="page-sub reveal">Kì Môn Độn Giáp (奇门遁甲) × Tử Vi Đẩu Số (紫微斗数) · Từ phỏng vấn có cấu trúc đến thiết kế phòng thủ biên giới năng lực</p>
             </div>
         </div>
     </section>
@@ -481,35 +481,35 @@
     <section class="slide">
         <div class="slide-content">
             <div class="container">
-                <p class="section-label reveal">图 1 · 奇门遁甲</p>
-                <h2 class="section-title reveal">访谈 → 脚本计算 → 解读输出</h2>
-                <p class="section-desc reveal">核心原则：剥离 AI 的心算幻觉，强制依赖 Python 进行刚性计算，且坚守“信息残缺即拒答”的底线。</p>
+                <p class="section-label reveal">Hình 1 · Kì Môn Độn Giáp (奇门遁甲)</p>
+                <h2 class="section-title reveal">Phỏng vấn → Tính toán kịch bản (script) → Xuất giải đoán</h2>
+                <p class="section-desc reveal">Nguyên tắc cốt lõi: Tách rời ảo giác tính nhẩm của AI, bắt buộc phụ thuộc vào Python để tính toán cứng, đồng thời kiên thủ giới hạn "thông tin khuyết thiếu là từ chối trả lời".</p>
                 
                 <div class="flow-grid">
                     <div class="glass-card reveal">
                         <div class="step-num">01</div>
-                        <div class="step-title">结构化访谈</div>
-                        <div class="step-detail">确认事项类型、精确发生时间、所在城市、判断目标及阶段进展。核心参数，缺一必问。</div>
+                        <div class="step-title">Phỏng vấn có cấu trúc</div>
+                        <div class="step-detail">Xác nhận loại sự việc, thời gian xảy ra chuẩn xác, thành phố sở tại, mục tiêu phán đoán và tiến triển giai đoạn. Tham số cốt lõi, thiếu một ắt phải hỏi.</div>
                     </div>
                     <div class="glass-card reveal" style="border-color: rgba(139,139,255,0.3);">
                         <div class="step-num">02</div>
-                        <div class="step-title" style="color:var(--accent-ziwei);">完整验证锁</div>
-                        <div class="step-detail">所有必备入参通过前置校验校验完毕后，系统才允许数据向下一步流通。</div>
+                        <div class="step-title" style="color:var(--accent-ziwei);">Khóa xác thực tính hoàn chỉnh</div>
+                        <div class="step-detail">Sau khi toàn bộ tham số đầu vào bắt buộc vượt qua kiểm định tiền đề hoàn tất, hệ thống mới cho phép dữ liệu lưu thông sang bước tiếp theo.</div>
                     </div>
                     <div class="glass-card reveal" style="border-color: rgba(95,232,138,0.3);">
                         <div class="step-num">03</div>
-                        <div class="step-title" style="color:#5fe88a;">唤起外部脚本</div>
-                        <div class="step-detail">注入标准化 JSON，提取宫位与干支。<br><strong>若脚本报错异常，则立刻彻底终止当前交互</strong>。</div>
+                        <div class="step-title" style="color:#5fe88a;">Gọi script bên ngoài</div>
+                        <div class="step-detail">Tiêm JSON chuẩn hóa, trích xuất cung vị (宫位) và can chi (干支).<br><strong>Nếu script báo lỗi bất thường, lập tức chấm dứt triệt để tương tác hiện tại</strong>.</div>
                     </div>
                     <div class="glass-card reveal">
                         <div class="step-num">04</div>
-                        <div class="step-title">阵列数据解析</div>
-                        <div class="step-detail">拆解并获取阴阳遁法、局数定格、旬空、值符值使及九宫阵列的绝对坐标群。</div>
+                        <div class="step-title">Phân tích dữ liệu mảng</div>
+                        <div class="step-detail">Bóc tách và lấy pháp Âm Dương độn (阴阳遁法), định cách cục số (局数定格), Tuần không (旬空), Trực phù Trực sử (值符值使) cùng nhóm tọa độ tuyệt đối của mảng Cửu cung (九宫).</div>
                     </div>
                     <div class="glass-card reveal" style="border-color: rgba(232,154,79,0.3);">
                         <div class="step-num">05</div>
-                        <div class="step-title" style="color:var(--accent-qimen);">七段式结构修辞</div>
-                        <div class="step-detail">统一输出体例：覆盖盘面摘要、核心断言、用神逻辑、空间时机策略及安全风险预警。</div>
+                        <div class="step-title" style="color:var(--accent-qimen);">Tu từ cấu trúc 7 đoạn</div>
+                        <div class="step-detail">Thể thức xuất thống nhất: bao quát tóm tắt bàn diện (盘面), quyết đoán cốt lõi, logic Dụng thần (用神), sách lược không gian thời cơ và cảnh báo rủi ro an toàn.</div>
                     </div>
                 </div>
             </div>
@@ -520,32 +520,32 @@
     <section class="slide">
         <div class="slide-content">
             <div class="container container-center">
-                <p class="section-label reveal">架构分工</p>
-                <h2 class="section-title reveal">大模型引擎 与 刚性脚本的边界分工</h2>
-                <p class="section-desc reveal">坚决剥离大语言模型对于历法的“心算幻觉”，确保大模型专攻其擅长的语义推理与抽象规则解析。</p>
+                <p class="section-label reveal">Phân công kiến trúc</p>
+                <h2 class="section-title reveal">Phân công ranh giới giữa Động cơ Mô hình lớn và Script tính toán cứng</h2>
+                <p class="section-desc reveal">Kiên quyết tách rời "ảo giác tính nhẩm" của mô hình ngôn ngữ lớn đối với lịch pháp, đảm bảo mô hình lớn chuyên tâm vào thế mạnh suy luận ngữ nghĩa và phân tích quy tắc trừu tượng.</p>
                 
                 <div class="branch-grid">
                     <div class="glass-card reveal">
-                        <div class="branch-label">大语言模型 (语义层)</div>
-                        <div class="step-title" style="color: var(--accent-gold);">意图提取 · 参数映射与话术传达</div>
+                        <div class="branch-label">Mô hình ngôn ngữ lớn (Tầng ngữ nghĩa)</div>
+                        <div class="step-title" style="color: var(--accent-gold);">Trích xuất ý định · Ánh xạ tham số và truyền đạt lời thoại</div>
                         <div class="step-detail">
                             <ul style="padding-left:1.2rem; margin-top:0.5rem; display:flex; flex-direction:column; gap:8px;">
-                                <li>多轮交互下的信息挖掘与认知对齐</li>
-                                <li>非结构化口语至机器标准协议 (JSON) 的编译</li>
-                                <li>对僵硬的矩阵计算数据做高情商知识降维</li>
-                                <li>抽象定位用神，给出实务动作建议与安抚</li>
+                                <li>Khai phá thông tin và căn chỉnh nhận thức dưới tương tác nhiều lượt</li>
+                                <li>Biên dịch từ khẩu ngữ phi cấu trúc sang giao thức chuẩn của máy (JSON)</li>
+                                <li>Giảm chiều tri thức với EQ cao cho dữ liệu tính toán ma trận cứng nhắc</li>
+                                <li>Định vị trừu tượng Dụng thần (用神), đưa ra kiến nghị hành động thực vụ và xoa dịu tâm lý</li>
                             </ul>
                         </div>
                     </div>
                     <div class="glass-card reveal">
-                        <div class="branch-label">外部脚本 (确定性计算引擎)</div>
-                        <div class="step-title" style="color: #5fe88a;">底层时空转换 · 矩阵定局与生成</div>
+                        <div class="branch-label">Script bên ngoài (Động cơ tính toán tất định)</div>
+                        <div class="step-title" style="color: #5fe88a;">Chuyển đổi thời không tầng dưới · Định cục và tạo ma trận</div>
                         <div class="step-detail">
                             <ul style="padding-left:1.2rem; margin-top:0.5rem; display:flex; flex-direction:column; gap:8px;">
-                                <li>高容错公农历及跨时区算法转换</li>
-                                <li>节气阴遁与阳遁判断算法</li>
-                                <li>置闰法定局逻辑</li>
-                                <li>旬首、旬空与九宫的确定性推演</li>
+                                <li>Thuật toán chuyển đổi dương - âm lịch dung sai cao và xuyên múi giờ</li>
+                                <li>Thuật toán phán đoán tiết khí (节气) Âm độn (阴遁) và Dương độn (阳遁)</li>
+                                <li>Logic định cục theo phép Trí nhuận (置闰法)</li>
+                                <li>Suy diễn tất định của Tuần thủ (旬首), Tuần không (旬空) và Cửu cung (九宫)</li>
                             </ul>
                         </div>
                     </div>
@@ -558,46 +558,46 @@
     <section class="slide">
         <div class="slide-content">
             <div class="container">
-                <p class="section-label reveal">图 2 · 紫微斗数 (一)</p>
-                <h2 class="section-title reveal">六步强制顺序排盘</h2>
-                <p class="section-desc reveal">核心规则：不能跳步，格局名只能在排完后出现，不能先套格局再反推星位。</p>
+                <p class="section-label reveal">Hình 2 · Tử Vi Đẩu Số (紫微斗数) (I)</p>
+                <h2 class="section-title reveal">An sao lập bàn (排盘) 6 bước bắt buộc theo trình tự</h2>
+                <p class="section-desc reveal">Quy tắc cốt lõi: Không thể nhảy bước, tên cách cục (格局) chỉ được xuất hiện sau khi an sao lập bàn xong, không thể gán cách cục trước rồi suy ngược vị trí sao.</p>
                 
                 <div class="vflow-grid">
                     <div class="glass-card vflow-item reveal" style="padding: 1rem 1.5rem;">
                         <div class="vflow-spine"><div class="vflow-dot">1</div></div>
                         <div class="vflow-content">
-                            <div class="step-title" style="margin-bottom:0.2rem;">定命宫、身宫与十二宫 (时辰不准则给差异盘)</div>
+                            <div class="step-title" style="margin-bottom:0.2rem;">Định Mệnh cung (命宫), Thân cung (身宫) và thập nhị cung (十二宫) (giờ sinh không chuẩn thì đưa bàn phân kỳ)</div>
                         </div>
                     </div>
                     <div class="glass-card vflow-item reveal" style="padding: 1rem 1.5rem;">
                         <div class="vflow-spine"><div class="vflow-dot">2</div></div>
                         <div class="vflow-content">
-                            <div class="step-title" style="margin-bottom:0.2rem;">起寅首 · 定五行局 (命宫宫干地支定起限年龄)</div>
+                            <div class="step-title" style="margin-bottom:0.2rem;">Khởi Dần thủ (起寅首) · Định Ngũ hành cục (五行局) (can chi của Mệnh cung định tuổi khởi đại hạn)</div>
                         </div>
                     </div>
                     <div class="glass-card vflow-item reveal" style="padding: 1rem 1.5rem; border-color: rgba(95,232,138,0.3);">
                         <div class="vflow-spine"><div class="vflow-dot" style="color:#5fe88a;border-color:#5fe88a;">3</div></div>
                         <div class="vflow-content">
-                            <div class="step-title" style="margin-bottom:0.2rem; color:#5fe88a;">安十四主星 (先紫微星系，再天府系)</div>
-                            <div class="step-detail" style="color:var(--accent-qimen);">⚠ 绝对禁止：先选格局名，再套星位伪造架构。</div>
+                            <div class="step-title" style="margin-bottom:0.2rem; color:#5fe88a;">An thập tứ chính tinh (十四主星) (trước an hệ sao Tử Vi (紫微星系), sau an hệ Thiên Phủ (天府系))</div>
+                            <div class="step-detail" style="color:var(--accent-qimen);">⚠ Tuyệt đối cấm: Chọn tên cách cục (格局) trước, rồi gán vị trí sao để ngụy tạo cấu trúc.</div>
                         </div>
                     </div>
                     <div class="glass-card vflow-item reveal" style="padding: 1rem 1.5rem;">
                         <div class="vflow-spine"><div class="vflow-dot">4</div></div>
                         <div class="vflow-content">
-                            <div class="step-title" style="margin-bottom:0.2rem;">安辅星、煞星与杂曜 (羊陀火铃、辅弼昌曲等)</div>
+                            <div class="step-title" style="margin-bottom:0.2rem;">An phụ tinh (辅星), sát tinh (煞星) và tạp diệu (杂曜) (Kình Đà Hỏa Linh (羊陀火铃), Phụ Bật Xương Khúc (辅弼昌曲)...)</div>
                         </div>
                     </div>
                     <div class="glass-card vflow-item reveal" style="padding: 1rem 1.5rem;">
                         <div class="vflow-spine"><div class="vflow-dot">5</div></div>
                         <div class="vflow-content">
-                            <div class="step-title" style="margin-bottom:0.2rem;">安四化 (生年/大限/流年四化严格分层，不可混用)</div>
+                            <div class="step-title" style="margin-bottom:0.2rem;">An Tứ hóa (四化) (Tứ hóa Năm sinh (生年) / Đại hạn (大限) / Lưu niên (流年) phân tầng nghiêm ngặt, không thể dùng lẫn)</div>
                         </div>
                     </div>
                     <div class="glass-card vflow-item reveal" style="padding: 1rem 1.5rem;">
                         <div class="vflow-spine"><div class="vflow-dot">6</div></div>
                         <div class="vflow-content">
-                            <div class="step-title" style="margin-bottom:0.2rem;">定大限 (性别阴阳顺逆行) → 最终自校验总盘</div>
+                            <div class="step-title" style="margin-bottom:0.2rem;">Định Đại hạn (大限) (giới tính âm dương thuận nghịch hành) → Tổng bàn tự kiểm tra đối chiếu cuối cùng</div>
                         </div>
                     </div>
                 </div>
@@ -609,30 +609,30 @@
     <section class="slide">
         <div class="slide-content">
             <div class="container container-center">
-                <p class="section-label reveal">图 2 · 紫微斗数 (二)</p>
-                <h2 class="section-title reveal">后置解读顺序</h2>
-                <p class="section-desc reveal">不反向推演，排盘落定后，按严格顺序递进读取数据。</p>
+                <p class="section-label reveal">Hình 2 · Tử Vi Đẩu Số (紫微斗数) (II)</p>
+                <h2 class="section-title reveal">Trình tự luận giải hậu đặt</h2>
+                <p class="section-desc reveal">Không suy diễn ngược, sau khi an sao lập bàn xong xuôi, tuần tự đọc dữ liệu một cách nghiêm ngặt.</p>
 
                 <div class="context-list">
                     <div class="glass-card reveal">
-                        <div class="step-title" style="color:var(--text-primary);">① 命身格局与底色气质</div>
-                        <div class="step-detail">宏观审视命宫三方四正的星系构成与吉凶密度，界定个体的先天禀赋与核心阻力圈层。</div>
+                        <div class="step-title" style="color:var(--text-primary);">① Cách cục Mệnh Thân (命身格局) và khí chất nền tảng</div>
+                        <div class="step-detail">Quan sát vĩ mô cấu thành hệ sao và mật độ cát hung của Tam phương Tứ chính (三方四正) Mệnh cung (命宫), xác định thiên phú bẩm sinh và tầng kháng lực cốt lõi của cá nhân.</div>
                     </div>
                     <div class="glass-card reveal">
-                        <div class="step-title" style="color:var(--text-primary);">② 六条核心运转线程</div>
-                        <div class="step-detail">依递进优先级诊断：命身底座、事业系统(官禄)、现金流(财帛)、情绪与安全感(福德)、亲密匹配(夫妻)及外部推拉力(迁移)。</div>
+                        <div class="step-title" style="color:var(--text-primary);">② Sáu tuyến luồng vận hành cốt lõi</div>
+                        <div class="step-detail">Chẩn đoán theo mức độ ưu tiên tăng dần: Nền tảng Mệnh Thân (命身), hệ thống sự nghiệp (Quan Lộc - 官禄), dòng tiền (Tài Bạch - 财帛), cảm xúc và cảm giác an toàn (Phúc Đức - 福德), mức độ phù hợp thân mật (Phu Thê - 夫妻) và lực đẩy kéo bên ngoài (Thiên Di - 迁移).</div>
                     </div>
                     <div class="glass-card reveal">
-                        <div class="step-title" style="color:var(--text-primary);">③ 三方四正的立体交叉校验</div>
-                        <div class="step-detail">严格遵循设定的星曜交汇反射法则，严禁在语境中夹带混用其他无证流派的代码逻辑。</div>
+                        <div class="step-title" style="color:var(--text-primary);">③ Đối chiếu chéo đa chiều Tam phương Tứ chính (三方四正)</div>
+                        <div class="step-detail">Tuân thủ nghiêm ngặt quy tắc hội tụ phản chiếu của tinh diệu (星曜) đã thiết lập, nghiêm cấm lồng ghép tùy tiện logic mã của các lưu phái chưa chứng thực khác vào ngữ cảnh.</div>
                     </div>
                     <div class="glass-card reveal">
-                        <div class="step-title" style="color:var(--text-primary);">④ 四化飞星的动态引力追踪</div>
-                        <div class="step-detail">隔离分析 本命全局引力 → 大限阶段引擎 → 流年脉冲。必须分时态解析，指出当下的杠杆支点。</div>
+                        <div class="step-title" style="color:var(--text-primary);">④ Truy vết lực hấp dẫn động của Tứ hóa Phi tinh (四化飞星)</div>
+                        <div class="step-detail">Phân tích cô lập: Lực hấp dẫn toàn cục Bản mệnh (本命) → Động cơ giai đoạn Đại hạn (大限) → Xung lực Lưu niên (流年). Bắt buộc phân tích theo từng thì thời gian, chỉ rõ điểm tựa đòn bẩy của hiện tại.</div>
                     </div>
                     <div class="glass-card reveal" style="border-color: rgba(139,139,255,0.3);">
-                        <div class="step-title" style="color:var(--accent-ziwei);">⑤ 收口：系统框架大格局（压轴总结）</div>
-                        <div class="step-detail">“格局名”仅仅是对当前复杂矩阵的一种高效隐喻，切忌反客为主。若核心支撑点残缺，决不能为了修辞强行往现成格局里硬塞。</div>
+                        <div class="step-title" style="color:var(--accent-ziwei);">⑤ Thu gọn: Đại cách cục khung hệ thống (Tổng kết đinh)</div>
+                        <div class="step-detail">"Tên cách cục (格局)" chỉ là một ẩn dụ hiệu quả cho ma trận phức tạp hiện tại, chớ để phản khách vi chủ. Nếu điểm tựa cốt lõi bị khuyết thiếu, quyết không được vì tu từ mà gượng ép nhồi nhét vào cách cục có sẵn.</div>
                     </div>
                 </div>
             </div>
@@ -643,30 +643,30 @@
     <section class="slide">
         <div class="slide-content">
             <div class="container">
-                <p class="section-label reveal">图 3 · 系统对比 (上)</p>
-                <h2 class="section-title reveal">奇门遁甲 vs 紫微斗数</h2>
-                <p class="section-desc reveal">一个是实时事件的微观决策支持，一个是生命宏观结构的深度解析。</p>
+                <p class="section-label reveal">Hình 3 · So sánh hệ thống (Thượng)</p>
+                <h2 class="section-title reveal">Kì Môn Độn Giáp (奇门遁甲) vs Tử Vi Đẩu Số (紫微斗数)</h2>
+                <p class="section-desc reveal">Một bên là hỗ trợ quyết sách vi mô cho sự kiện thời gian thực, một bên là phân tích sâu sắc cấu trúc vĩ mô của cuộc đời.</p>
 
                 <div class="compare-grid reveal">
                     <!-- Headers -->
-                    <div class="cg-header">维度</div>
-                    <div class="cg-header qimen">奇门遁甲</div>
-                    <div class="cg-header ziwei">紫微斗数</div>
+                    <div class="cg-header">Tiêu chí</div>
+                    <div class="cg-header qimen">Kì Môn Độn Giáp (奇门遁甲)</div>
+                    <div class="cg-header ziwei">Tử Vi Đẩu Số (紫微斗数)</div>
 
                     <!-- Row 1 -->
-                    <div class="cg-cell cg-label">核心地位</div>
-                    <div class="cg-cell"><span class="tag tag-orange">实时微观决策支持</span>基于当前时间起局，判断特定单一事件</div>
-                    <div class="cg-cell"><span class="tag tag-purple">宏观本命结构分析</span>基于出生信息，解读人生倾向与长跨度周期</div>
+                    <div class="cg-cell cg-label">Vị thế cốt lõi</div>
+                    <div class="cg-cell"><span class="tag tag-orange">Hỗ trợ quyết sách vi mô thời gian thực</span>Dựa vào thời gian hiện tại để khởi cục (起局), phán đoán sự kiện đơn lẻ cụ thể</div>
+                    <div class="cg-cell"><span class="tag tag-purple">Phân tích cấu trúc Bản mệnh (本命) vĩ mô</span>Dựa vào thông tin ngày sinh, giải đoán khuynh hướng đời người và chu kỳ biên độ dài</div>
 
                     <!-- Row 2 -->
-                    <div class="cg-cell cg-label">时间依赖</div>
-                    <div class="cg-cell">起局时间（事件发生时）<br><span style="color:#777;font-size:0.8em;margin-top:4px;">需精确到当前此时此刻</span></div>
-                    <div class="cg-cell">出生时间（本命盘固定）<br><span style="color:#777;font-size:0.8em;margin-top:4px;">时辰不准则只能提供差异盘</span></div>
+                    <div class="cg-cell cg-label">Phụ thuộc thời gian</div>
+                    <div class="cg-cell">Thời gian khởi cục (起局) (khi sự việc xảy ra)<br><span style="color:#777;font-size:0.8em;margin-top:4px;">Cần chuẩn xác đến thời khắc hiện tại này</span></div>
+                    <div class="cg-cell">Thời gian sinh (bàn Bản mệnh - 本命盘 cố định)<br><span style="color:#777;font-size:0.8em;margin-top:4px;">Giờ sinh không chuẩn thì chỉ có thể cung cấp bàn phân kỳ</span></div>
 
                     <!-- Row 3 -->
-                    <div class="cg-cell cg-label cg-row-last">底层工程</div>
-                    <div class="cg-cell cg-row-last"><span class="tag tag-green">Python 脚本计算</span>固定计算剥离，不让 AI 心算出错</div>
-                    <div class="cg-cell cg-row-last"><span class="tag tag-gray">分段约束的链式生成</span>强制顺序，不满足条件则不强行脑补落星</div>
+                    <div class="cg-cell cg-label cg-row-last">Kỹ thuật tầng dưới</div>
+                    <div class="cg-cell cg-row-last"><span class="tag tag-green">Tính toán bằng script Python</span>Bóc tách tính toán cố định, không để AI tính nhẩm sai</div>
+                    <div class="cg-cell cg-row-last"><span class="tag tag-gray">Sinh chuỗi ràng buộc phân đoạn</span>Bắt buộc thứ tự, không thỏa mãn điều kiện thì không tự tiện an sao</div>
                 </div>
             </div>
         </div>
@@ -676,30 +676,30 @@
     <section class="slide">
         <div class="slide-content">
             <div class="container">
-                <p class="section-label reveal">图 3 · 系统对比 (下)</p>
-                <h2 class="section-title reveal">提示工程边界防御</h2>
-                <p class="section-desc reveal">不抢答，不装懂，不和用户妥协未知的参数争议。</p>
+                <p class="section-label reveal">Hình 3 · So sánh hệ thống (Hạ)</p>
+                <h2 class="section-title reveal">Phòng thủ biên giới Kỹ thuật Prompt</h2>
+                <p class="section-desc reveal">Không cướp lời, không vờ hiểu, không thỏa hiệp với người dùng về những tranh chấp tham số chưa rõ.</p>
 
                 <div class="compare-grid reveal">
                     <!-- Headers -->
-                    <div class="cg-header">维度</div>
-                    <div class="cg-header qimen">奇门遁甲</div>
-                    <div class="cg-header ziwei">紫微斗数</div>
+                    <div class="cg-header">Tiêu chí</div>
+                    <div class="cg-header qimen">Kì Môn Độn Giáp (奇门遁甲)</div>
+                    <div class="cg-header ziwei">Tử Vi Đẩu Số (紫微斗数)</div>
 
                     <!-- Row 4 -->
-                    <div class="cg-cell cg-label">必答关卡</div>
-                    <div class="cg-cell">6个核心问题拦截<br>看什么事·时间·地点·目标·进展·偏好</div>
-                    <div class="cg-cell">4轮追问确认<br>重点模块·有无现成盘·出生参数·派系口径</div>
+                    <div class="cg-cell cg-label">Cửa ải bắt buộc trả lời</div>
+                    <div class="cg-cell">Chặn bằng 6 câu hỏi cốt lõi<br>Xem việc gì · Thời gian · Địa điểm · Mục tiêu · Tiến triển · Sở thích</div>
+                    <div class="cg-cell">4 lượt truy vấn xác nhận<br>Module trọng điểm · Có sẵn lá số hay không · Tham số ngày sinh · Khẩu vị lưu phái</div>
 
                     <!-- Row 5 -->
-                    <div class="cg-cell cg-label">排雷防坑</div>
-                    <div class="cg-cell">默认使用大流 mainline-cn<br>不接受则果断拒绝，不硬排盘</div>
-                    <div class="cg-cell">三合 / 飞星派系之争<br>子时换日争议交由用户决定或提供双选项</div>
+                    <div class="cg-cell cg-label">Rà mìn phòng hố</div>
+                    <div class="cg-cell">Mặc định sử dụng dòng chính thống mainline-cn<br>Không chấp nhận thì dứt khoát từ chối, không gượng ép an sao lập bàn</div>
+                    <div class="cg-cell">Tranh cãi lưu phái Tam hợp (三合) / Phi tinh (飞星)<br>Tranh cãi đổi ngày giờ Tý (子时) giao cho người dùng quyết định hoặc cung cấp cả hai phương án</div>
 
                     <!-- Row 6 -->
-                    <div class="cg-cell cg-label cg-row-last">AI 最终输出</div>
-                    <div class="cg-cell cg-row-last">方位走位 · 时机卡位 · 行动闭环<br>回答终极一问：能不能成</div>
-                    <div class="cg-cell cg-row-last">人格弱点 · 情感事业映射 · 财富承载力<br>大限阶段指引，不提供绝对单据</div>
+                    <div class="cg-cell cg-label cg-row-last">Xuất kết quả cuối cùng của AI</div>
+                    <div class="cg-cell cg-row-last">Điểm đến phương vị · Căn chỉnh thời cơ · Vòng lặp kín hành động<br>Trả lời câu hỏi tối hậu: Có thành được không</div>
+                    <div class="cg-cell cg-row-last">Điểm yếu nhân cách · Ánh xạ tình cảm sự nghiệp · Sức chứa tài phú<br>Chỉ dẫn giai đoạn Đại hạn (大限), không cung cấp chứng cứ tuyệt đối</div>
                 </div>
             </div>
         </div>
@@ -709,25 +709,25 @@
     <section class="slide">
         <div class="slide-content">
             <div class="container container-center">
-                <p class="section-label reveal">高阶抽象</p>
-                <h2 class="section-title reveal">AI 工具设计的 3 条通用法则</h2>
-                <p class="section-desc reveal">跨越玄学边界，这些防御性产品逻辑在任何专业 AI 助理中都应成为铁律。</p>
+                <p class="section-label reveal">Trừu tượng hóa bậc cao</p>
+                <h2 class="section-title reveal">3 quy tắc phổ quát trong thiết kế công cụ AI</h2>
+                <p class="section-desc reveal">Vượt qua ranh giới huyền học, những logic sản phẩm mang tính phòng thủ này phải trở thành thiết luật trong bất kỳ trợ lý AI chuyên nghiệp nào.</p>
                 
                 <div class="principles-grid">
                     <div class="glass-card reveal">
                         <div class="step-num">01</div>
-                        <div class="step-title">对话前置，守住沟通护城河</div>
-                        <div class="step-detail">遭遇无厘头意图时强制截流拉回轨道。坦诚的“我需要你明确一下场景”，永远比迎合式的一本正经胡说八道更容易拿下用户的最终信任。</div>
+                        <div class="step-title">Đối thoại đặt lên hàng đầu, giữ vững hào lũy giao tiếp</div>
+                        <div class="step-detail">Khi gặp phải ý định vô lý, bắt buộc phải chặn lại và đưa về quỹ đạo. Sự thành thật "Tôi cần bạn nói rõ ngữ cảnh" luôn dễ dàng giành được lòng tin cuối cùng của người dùng hơn việc chiều lòng mà nói hươu nói vượn một cách nghiêm túc.</div>
                     </div>
                     <div class="glass-card reveal">
                         <div class="step-num">02</div>
-                        <div class="step-title">冷酷剥离确定性运算层</div>
-                        <div class="step-detail">看清大模型的盲区，用外部机械齿轮去填补。将 AI 死死按在它无敌的文字共鸣和逻辑映射象限里，哪怕是加减法，也不准它自己动笔。</div>
+                        <div class="step-title">Tách rời tầng tính toán tất định một cách lạnh lùng</div>
+                        <div class="step-detail">Nhìn rõ điểm mù của mô hình lớn, dùng bánh răng cơ học bên ngoài để bù đắp. Ép chặt AI trong góc phần tư bất khả chiến bại của sự cộng hưởng ngôn từ và ánh xạ logic, dẫu chỉ là phép cộng trừ cũng không cho phép nó tự tiện hạ bút.</div>
                     </div>
                     <div class="glass-card reveal">
                         <div class="step-num">03</div>
-                        <div class="step-title">规则阳光化，拒绝暗箱妥协</div>
-                        <div class="step-detail">业界各执一词时，直接亮出“我所依靠的执行标准是A体系”。别用什么大数据统筹的黑盒和稀泥，真正的工程化信仰的是“要么抛弃，要么确定”。</div>
+                        <div class="step-title">Minh bạch hóa quy tắc, từ chối thỏa hiệp hộp đen</div>
+                        <div class="step-detail">Khi giới chuyên môn mỗi người một ý, hãy trực tiếp công khai "Tiêu chuẩn thực thi mà tôi dựa vào là hệ thống A". Đừng dùng cái hộp đen điều phối dữ liệu lớn nào để dĩ hòa vi quý, tín điều kỹ thuật hóa thực sự là "hoặc là loại bỏ, hoặc là xác định".</div>
                     </div>
                 </div>
             </div>
@@ -738,13 +738,13 @@
     <section class="slide">
         <div class="slide-content">
             <div class="quote-block reveal">
-                <p class="quote-text">「真正可怕的并不是大模型不懂这些古法推演结构的精妙，<br>而是它总是试图在缺乏起家锚点与前提条件的情况下，<br>充满自信且一本正经地向你兜售一个经不起推敲的幻觉。」</p>
-                <p class="quote-source">— AI术数工程化 · Phil @Formulasearch</p>
+                <p class="quote-text">「Điều thực sự đáng sợ không phải là mô hình lớn không hiểu được sự tinh diệu của những cấu trúc suy diễn cổ pháp này,<br>mà là nó luôn cố gắng chào bán cho bạn một ảo giác không đứng vững trước kiểm chứng với sự tự tin tràn trề và vẻ mặt nghiêm túc,<br>trong khi hoàn toàn thiếu vắng các điểm neo căn bản và điều kiện tiên quyết.」</p>
+                <p class="quote-source">— AI Thuật số (术数) Công trình hóa · Phil @Formulasearch</p>
                 
                 <div style="margin-top: 3rem; text-align: center;" class="reveal">
                     <p style="font-size: var(--body-size); color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6;">
-                        🥳感谢看到这里，我是Phil，前建筑师 → AI产品<br>
-                        我会持续输出自己的转型探索历程、AI工具分享和可实操教程，希望我们能在AI时代一起找到自己的方向。
+                        🥳 Cảm ơn bạn đã xem đến đây, tôi là Phil, cựu kiến trúc sư → Sản phẩm AI<br>
+                        Tôi sẽ tiếp tục chia sẻ hành trình khám phá chuyển mình, công cụ AI và các hướng dẫn thực chiến, hy vọng chúng ta có thể cùng nhau tìm thấy định hướng của mình trong kỷ nguyên AI.
                     </p>
                     <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
                         <a href="https://x.com/Formulasearch" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; background: rgba(255,255,255,0.05); color: var(--text-primary); text-decoration: none; border-radius: 30px; border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s ease; font-family: var(--font-body);">
@@ -752,14 +752,14 @@
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                             </svg>
-                            <span style="font-weight: 600; letter-spacing: 0.05em;">关注 @Formulasearch</span>
+                            <span style="font-weight: 600; letter-spacing: 0.05em;">Theo dõi @Formulasearch</span>
                         </a>
                         <a href="https://github.com/FANzR-arch/Numerologist_skills" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; background: rgba(255,255,255,0.05); color: var(--text-primary); text-decoration: none; border-radius: 30px; border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s ease; font-family: var(--font-body);">
                             <!-- SVG GitHub Icon -->
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
                             </svg>
-                            <span style="font-weight: 600; letter-spacing: 0.05em;">GitHub (开源代码)</span>
+                            <span style="font-weight: 600; letter-spacing: 0.05em;">GitHub (Mã nguồn mở)</span>
                         </a>
                     </div>
                 </div>

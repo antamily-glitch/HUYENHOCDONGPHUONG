@@ -1,53 +1,53 @@
-# Numerologist Skills (你的赛博命理师)
+# Numerologist Skills (Chuyên gia Mệnh lý Cyber của bạn)
 
-本项目把传统术数相关的 AI skill 拆成可审计、可复用、可逐步扩展的工程模块。目标不是把模型包装成“更会玄学”，而是尽量减少它在排盘、流派口径、步骤顺序和解释链路上的幻觉。
+Dự án này chia nhỏ các AI skill liên quan đến Thuật số (術數) truyền thống thành các mô-đun kỹ thuật có thể kiểm toán, tái sử dụng và từng bước mở rộng. Mục tiêu không phải là đóng gói mô hình để trở nên "giỏi huyền học hơn", mà là giảm thiểu tối đa ảo giác của nó trong việc Lập bàn (排盤), Tiêu chuẩn các phái (流派口徑), trình tự các bước và chuỗi diễn giải.
 
-## 当前包含的 Skills
+## Các Skill hiện có
 
-| 目录 | 体系 | 主要用途 | 固定计算 / 依赖 |
+| Thư mục | Hệ thống | Mục đích chính | Tính toán cố định / Phụ thuộc |
 |---|---|---|---|
-| `qimen-dunjia/` | 奇门遁甲 | 单事判断、择时、方位、趋吉避凶 | Python CLI：`scripts/qimen_cli.py` |
-| `ziwei-doushu/` | 紫微斗数 | 本命盘结构解读、宫位分析、大限流年 | Python CLI：`scripts/ziwei_cli.py` |
-| `bazi/` | 四柱八字 | 日主强弱、格局、十神、大运流年 | Python CLI：`scripts/bazi_cli.py` |
+| `qimen-dunjia/` | Kỳ Môn Độn Giáp (奇門遁甲) | Đoán một sự việc, Trạch thời (擇時), Phương vị (方位), Xu cát tị hung (趨吉避凶) | Python CLI: `scripts/qimen_cli.py` |
+| `ziwei-doushu/` | Tử Vi Đẩu Số (紫微斗數) | Giải đoán cấu trúc Bản mệnh bàn (本命盤), phân tích Cung vị (宮位), Đại hạn Lưu niên (大限流年) | Python CLI: `scripts/ziwei_cli.py` |
+| `bazi/` | Tứ Trụ Bát Tự (四柱八字) | Nhật chủ (日主) vượng nhược, Cách cục (格局), Thập thần (十神), Đại vận Lưu niên (大運流年) | Python CLI: `scripts/bazi_cli.py` |
 
-## 仓库结构
+## Cấu trúc kho lưu trữ
 
-- `SKILL.md`：主技能说明、触发条件、工作流、输出约束
-- `references/`：规则集、术语表、示例、口径说明
-- `scripts/`：需要刚性计算时使用的外部脚本（奇门遁甲、紫微斗数、四柱八字均包含）
-- `core/calendar_core.py`：三个脚本共用的输入解析与真太阳时换算。各 skill 的 `scripts/calendar_core.py` 是生成的副本（每个 skill 可单独安装），只改 `core/`，再运行 `python tools/sync_core.py`；CI 用 `--check` 检查副本一致
+- `SKILL.md`: Thuyết minh skill chính, điều kiện kích hoạt, quy trình làm việc, ràng buộc đầu ra
+- `references/`: Tập hợp quy tắc, bảng thuật ngữ, ví dụ, giải thích tiêu chuẩn quy cách
+- `scripts/`: Kịch bản bên ngoài sử dụng khi cần tính toán cứng (cả Kỳ Môn Độn Giáp [奇門遁甲], Tử Vi Đẩu Số [紫微斗數], Tứ Trụ Bát Tự [四柱八字] đều bao gồm)
+- `core/calendar_core.py`: Phân tích đầu vào và chuyển đổi Giờ chân thái dương (真太陽時) dùng chung cho ba kịch bản. `scripts/calendar_core.py` của mỗi skill là bản sao được tạo ra (mỗi skill có thể cài đặt độc lập), chỉ sửa đổi `core/`, sau đó chạy `python tools/sync_core.py`; CI dùng `--check` để kiểm tra tính nhất quán của bản sao
 
-## 设计原则
+## Nguyên tắc thiết kế
 
-1. 先追问，再输出：信息不全时，优先补参数，不硬排盘。
-2. 确定性计算外包：凡是历法换算、固定排盘、结构化计算，优先交给脚本或可信排盘结果。
-3. 先声明口径，再做结论：流派、换日规则、闰月归属、默认规则都要说清楚。
-4. 只给结构化参考：健康、法律、财务等高风险场景不替代现实专业建议。
+1. Hỏi thêm trước, xuất kết quả sau: Khi thông tin chưa đủ, ưu tiên bổ sung tham số, không gượng ép Lập bàn (排盤).
+2. Thuê ngoài các phép tính xác định: Phàm là chuyển đổi lịch pháp, Lập bàn (排盤) cố định, tính toán có cấu trúc, ưu tiên giao cho kịch bản hoặc kết quả Lập bàn (排盤) đáng tin cậy.
+3. Tuyên bố tiêu chuẩn phái trước, đưa ra kết luận sau: Phái nào, Quy tắc đổi ngày (換日規則), việc tính Tháng nhuận (閏月), quy tắc mặc định đều phải nói rõ ràng.
+4. Chỉ đưa ra tham khảo có cấu trúc: Các tình huống rủi ro cao như sức khỏe, pháp lý, tài chính không thay thế cho lời khuyên chuyên môn thực tế.
 
-## 快速上手
+## Bắt đầu nhanh
 
-如果你要运行奇门遁甲的固定计算脚本：
+Nếu bạn muốn chạy kịch bản tính toán cố định của Kỳ Môn Độn Giáp (奇門遁甲):
 
 ```bash
 pip install -r qimen-dunjia/scripts/requirements.txt
 python qimen-dunjia/scripts/qimen_cli.py --input tmp/qimen_input.json --output tmp/qimen_output.json
 ```
 
-如果你要运行紫微斗数的排盘脚本：
+Nếu bạn muốn chạy kịch bản Lập bàn (排盤) của Tử Vi Đẩu Số (紫微斗數):
 
 ```bash
 pip install -r ziwei-doushu/scripts/requirements.txt
 python ziwei-doushu/scripts/ziwei_cli.py --input tmp/ziwei_input.json --output tmp/ziwei_output.json
 ```
 
-如果你要运行八字的排盘脚本：
+Nếu bạn muốn chạy kịch bản Lập bàn (排盤) của Bát Tự (八字):
 
 ```bash
 pip install -r bazi/scripts/requirements.txt
 python bazi/scripts/bazi_cli.py --input tmp/bazi_input.json --output tmp/bazi_output.json
 ```
 
-运行全部测试：
+Chạy toàn bộ kiểm thử:
 
 ```bash
 pip install -r requirements-dev.txt
@@ -56,21 +56,21 @@ pytest -q
 
 ## Why This Repo
 
-与其让 LLM 在“似懂非懂”的状态里硬着头皮往下说，不如把关键步骤拆开：
+Thay vì để LLM cắn răng nói bừa trong trạng thái "hiểu nửa vời", chi bằng tách riêng các bước then chốt:
 
-- 用 Prompt 约束控制提问顺序和输出边界
-- 用 References 固定术语、口径和判断顺序
-- 用外部脚本承接刚性计算
+- Dùng ràng buộc Prompt để kiểm soát thứ tự đặt câu hỏi và ranh giới đầu ra
+- Dùng References để cố định thuật ngữ, tiêu chuẩn và thứ tự suy đoán
+- Dùng kịch bản bên ngoài để gánh vác việc tính toán cứng
 
-这样至少能让过程更透明，错误更容易暴露，版本边界也更清楚。
+Làm như vậy ít nhất có thể giúp quá trình trở nên minh bạch hơn, lỗi dễ lộ ra hơn và ranh giới phiên bản cũng rõ ràng hơn.
 
 ## License
 
-[MIT](LICENSE)。转载、改编或用于其他项目时请保留版权声明。
+[MIT](LICENSE). Vui lòng giữ lại tuyên bố bản quyền khi sao chép lại, cải biên hoặc sử dụng cho dự án khác.
 
 ## Disclaimer
 
-本仓库内容用于传统术数的工程化表达与 AI 约束实验，不构成医疗、法律、财务或其他现实决策建议。
+Nội dung kho lưu trữ này được dùng cho việc thể hiện kỹ thuật hóa và thử nghiệm ràng buộc AI của Thuật số (術數) truyền thống, không cấu thành lời khuyên quyết định thực tế về y tế, pháp lý, tài chính hay các vấn đề khác.
 
 ---
 *Created as part of the AI Engineering of Traditional Divination (AI 术数工程化) initiative.*
